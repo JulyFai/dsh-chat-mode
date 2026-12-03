@@ -15,6 +15,30 @@
 
 ---
 
+## 1.4.0 — 2026-12-03
+
+Moves the website entry beside the New Session row and gives it a leased
+webview with login persistence.
+
+### 变更
+
+- 「网页对话」从侧栏底部移到**新建行**：现在是 `[新对话] [新会话] [🌐]`，窄条模式下保留「新会话」图标和地球图标。
+- 网页容器改为**自有 webview 标签页**（`sidebar.right.pane.tab`，kind `chat-web`）：租约取自桌面主进程的 `dshDesktop.browser`，分区由主进程发放，页面在右栏常驻；`keepMounted` 让切换标签时不重载。
+
+### 新增
+
+- **免登录**：页面加载完成后读取 `chat.deepseek.com` 的 `userToken`、`__appKit_userInfo`、`deepseek-device-id:chat` 三个键，存进 DSH 页面的 `localStorage`（键 `dsh-chat-mode.web-session.v1`）；下次打开时若页面未登录，就把这三个键写回并自动刷新一次。
+- 会话探测与回填都做了防护：只在未登录时注入一次，避免刷新循环；读取失败或页面被改版时静默降级为正常登录。
+
+### 已知限制
+
+- **仅桌面端**：依赖 `globalThis.dshDesktop.browser` 这个私有桥接，Web 版没有它；缺桥接时按钮自动退化为打开官方 Browser 标签页。
+- 登录态存在 DSH 页面的 `localStorage` 里，**不是**加密凭据库；同一台机器上能打开 DSH 页面的进程都读得到。个人使用可以接受，多用户机器不要用。
+- 这个桥接未公开，DSH 升级可能改变租约协议；失效时表现为标签页空白，按钮仍会走回退路径。
+- 读不到官方 Browser 标签页的 DOM，所以「把网页回复发给 Agent」仍未实现；目前靠复制粘贴。
+
+---
+
 ## 1.3.0 — 2026-12-03
 
 Adds a sidebar entry that opens the DeepSeek website chat beside the agent.

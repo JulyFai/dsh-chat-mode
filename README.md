@@ -26,7 +26,7 @@ dsh plugin add git+https://github.com/JulyFai/dsh-chat-mode.git
 
 装完刷新页面；新建任务时在模式菜单里选「对话」，侧栏顶部会出现「新对话 / 新会话」两个按钮。
 
-侧栏底部还有一个「网页对话」入口：在右侧栏的 Browser 标签里打开 DeepSeek 官网，和 Agent 同屏使用。它走自己的登录和额度，不进入 Agent 上下文；桌面端重启后需要重新登录一次。
+侧栏新建行现在是 `[新对话] [新会话] [🌐]`：最右边的地球按钮在**右侧栏**打开 DeepSeek 官网（自有 webview，登录态会被记住），和 Agent 同屏使用。它走自己的登录和额度，不进入 Agent 上下文；仅桌面端可用，缺桌面桥接时会退化为打开普通 Browser 标签页。
 
 ## English
 
