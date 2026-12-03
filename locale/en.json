@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chat mode",
+    "description": "Adds a light agent preset labeled 「对话」 (Chat) and splits the sidebar's New Session row into two buttons. The preset answers from the model alone and carries only web_search and web_fetch: it searches when the answer depends on current information, a specific URL, or facts it is unsure about, and answers directly otherwise, so a quick question still costs one model call. It has no file access, shell, subagents, planning, Skills, or runtime context. Pick it in the new-task mode menu, or make it the default under Settings → Agent presets. The row's left button 「新对话」 (New chat) opens a blank task on that preset; the right button 「新会话」 (New session) keeps the original behavior. The collapsed sidebar rail keeps the single icon button. Long conversations compact automatically, and /compact works while the agent is idle. A task's preset is fixed once its first turn runs, so switching modes means starting a new task; use Standard mode for anything that must read, change, or run files. Uninstalling restores the single button and removes the preset; existing sessions keep the composition they started with."
+  }
+}

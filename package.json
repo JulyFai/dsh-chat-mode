@@ -1,0 +1,49 @@
+{
+  "name": "dsh-chat-mode",
+  "version": "1.2.0",
+  "description": "Chat mode for the sidebar: a light 对话 agent preset (web search on demand) plus a two-button New Session row (新对话 / 新会话). · 侧栏对话模式：一个轻量「对话」预设（按需联网搜索），加上拆成「新对话 / 新会话」的侧栏新建行。",
+  "type": "module",
+  "license": "MIT",
+  "author": "JulyFai",
+  "homepage": "https://github.com/JulyFai/dsh-chat-mode#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JulyFai/dsh-chat-mode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JulyFai/dsh-chat-mode/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "chat",
+    "agent-preset",
+    "sidebar"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-sidebar"]
+    }
+  }
+}
