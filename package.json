@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "dsh-chat-mode",
   "version": "1.5.0",
   "description": "Chat mode for the sidebar: a light 对话 agent preset (web search on demand) plus a two-button New Session row (新对话 / 新会话). · 侧栏对话模式：一个轻量「对话」预设（按需联网搜索），加上拆成「新对话 / 新会话」的侧栏新建行。",
