@@ -3,7 +3,7 @@
 A single bundle with two effects: a light agent preset with on-demand web
 search, and a two-button New Session row in the sidebar.
 
-Repository: <https://github.com/JulyFai/dsh-chat-mode> · License: MIT
+Repository: <https://github.com/JulyFai/dsh-chat-mode> · License: MIT · Changelog: [CHANGELOG.md](CHANGELOG.md)
 
 ## 效果 / Preview
 
