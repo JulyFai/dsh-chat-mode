@@ -15,6 +15,26 @@
 
 ---
 
+## 1.5.0 — 2026-12-03
+
+Removes the embedded website chat. DeepSeek blocks non-official environments.
+
+### 移除
+
+- 侧栏新建行里的地球按钮，以及 `chat-web` 网页标签页、租约 webview、UA 覆盖和登录态缓存，全部删除。新建行恢复为 `[新对话] [新会话]`。
+
+### 原因
+
+- 官网在页面加载和登录两个环节都做环境检测，内嵌 webview 会被判定为「使用环境异常」，关闭提示后仍无法登录。换成普通 Chrome 的 User-Agent 也没有解决问题。
+- 该检测是对方明确的产品策略（页面提示“建议使用官方产品”），继续对抗既不可靠也不合适。
+
+### 替代
+
+- 网页聊天：用系统浏览器或官方客户端。
+- 省额度：DSH 内用 `deepseek-account` 的 API 路由（`ACCOUNT_QUOTA` 只在该路由出现），额度用完再手动切到付费网关，上下文不丢。
+
+---
+
 ## 1.4.1 — 2026-12-03
 
 Experiment: present the website guest as desktop Chrome.
