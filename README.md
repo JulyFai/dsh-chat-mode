@@ -5,6 +5,16 @@ search, and a two-button New Session row in the sidebar.
 
 Repository: <https://github.com/JulyFai/dsh-chat-mode> · License: MIT
 
+## 效果 / Preview
+
+新建任务页：工作区选择器旁的「模式」显示为「对话」。
+
+![新任务页上选择「对话」模式](assets/screenshot-1.png)
+
+侧栏顶部：原来一个「新会话」按钮，拆成左右两个。
+
+![侧栏的「新对话」和「新会话」两个按钮](assets/screenshot-2.png)
+
 ## 安装 / Install
 
 ```sh
