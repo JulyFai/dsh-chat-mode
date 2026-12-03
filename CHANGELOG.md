@@ -15,6 +15,24 @@
 
 ---
 
+## 1.3.0 — 2026-12-03
+
+Adds a sidebar entry that opens the DeepSeek website chat beside the agent.
+
+### 新增
+
+- 侧栏底部增加「网页对话」入口（`sidebar.footer.action`）：点击在**右侧栏的 Browser 标签**里打开 `https://chat.deepseek.com`，与 Agent 会话同屏并存；窄条模式下显示为地球图标。
+- 优先走 `ctx.sidebarRight.openTab('browser', …)`；没有安装右侧栏浏览器时回退到新标签页打开，不会因为缺少该服务而拖住整个插件。
+- 入口把「网页对话」定位成独立通道：官网自己的登录、自己的额度、自己的会话历史，**不进入 Agent 上下文**。
+
+### 已知限制
+
+- 右侧栏 Browser 的分区是内存态（`dsh-sidebar-browser-<uuid>`，无 `persist:` 前缀），**重启桌面端后需要重新登录官网**。
+- 该标签页的 DOM 属于别的插件，读不到内容，所以暂时没有“把网页回复发给 Agent”的按钮；目前靠复制粘贴。
+- 仅桌面端可用；Web 版右侧栏是 iframe，官网会拒绝嵌入。
+
+---
+
 ## 1.2.0 — 2026-12-03
 
 Adds on-demand web search to the chat preset, and makes the package publishable
