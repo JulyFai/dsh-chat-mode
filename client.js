@@ -24,6 +24,13 @@ window.__ModuleLoader__.load({
     const WEB_CHAT_URL = 'https://chat.deepseek.com'
     const SESSION_KEY = 'dsh-chat-mode.web-session.v1'
     const ACCOUNT = 'dsh-chat-mode:web-chat'
+    /**
+     * The website refuses embedded environments ("使用环境异常"). This is an
+     * experiment: present the guest as an ordinary desktop Chrome. It does not
+     * bypass any login step, and DeepSeek may still detect the embedding.
+     */
+    const DESKTOP_CHROME_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+      + ' (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
 
     /** Matches the shell's own New Session button in the expanded sidebar. */
     const buttonStyle = {
@@ -145,6 +152,7 @@ window.__ModuleLoader__.load({
             view.setAttribute('name', reservation.lease)
             view.setAttribute('partition', reservation.partition)
             view.setAttribute('allowpopups', '')
+            view.setAttribute('useragent', DESKTOP_CHROME_UA)
             view.setAttribute('src', 'about:blank#' + reservation.lease)
             view.style.cssText = 'display:flex;width:100%;height:100%;flex:1;border:0'
             view.addEventListener('dom-ready', () => {

@@ -15,6 +15,21 @@
 
 ---
 
+## 1.4.1 — 2026-12-03
+
+Experiment: present the website guest as desktop Chrome.
+
+### 变更
+
+- 网页标签页的 webview 增加 `useragent` 覆盖（Windows 上的普通 Chrome UA）。官网对环境异常做检测，此改动只是尝试让页面不再被判定为内嵌环境。
+
+### 必须说明
+
+- 这不是绕过登录，也不能保证有效。官方明确提示“建议使用官方产品”，检测随时可能变严。
+- 如果页面仍提示“使用环境异常”或无法登录，就应该撤掉这个标签页，网页聊天改用系统浏览器 / 官方客户端；DSH 内继续用「对话」（API）模式。
+
+---
+
 ## 1.4.0 — 2026-12-03
 
 Moves the website entry beside the New Session row and gives it a leased
